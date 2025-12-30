@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from "react";
+
 import { 
   MapPin, 
   Clock, 
@@ -17,6 +19,15 @@ import issuePothole from "@/assets/issue-pothole.png";
 import issuePark from "@/assets/issue-park.png";
 
 const Index = () => {
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token);
+  }, []);
+
+
   const stats = [
     { label: "Issues Resolved", value: "1,247", icon: CheckCircle2 },
     { label: "In Progress", value: "89", icon: Clock },
@@ -93,12 +104,34 @@ const Index = () => {
             <span className="text-xl font-bold text-foreground">CivicConnect</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Link to="/auth">
+            {/* <Link to="/auth">
               <Button variant="ghost">Sign In</Button>
-            </Link>
+            </Link> */}
+            <div className="flex items-center gap-4">
+              {!isLoggedIn ? (
+                <Link to="/auth">
+                  <Button variant="ghost">Sign In</Button>
+                </Link>
+              ) : (
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    localStorage.removeItem("token");
+                    setIsLoggedIn(false);
+                  }}
+                >
+                  Logout
+                </Button>
+              )}
+
             <Link to="/report">
               <Button>Report Issue</Button>
             </Link>
+          </div>
+
+            {/* <Link to="/report">
+              <Button>Report Issue</Button>
+            </Link> */}
           </div>
         </div>
       </nav>
